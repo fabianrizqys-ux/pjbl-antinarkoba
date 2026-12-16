@@ -885,18 +885,20 @@
       document.getElementById("detailBox").classList.remove("show");
     });
 
-    // Coba nyalakan audio langsung sejak awal jika browser mengizinkan; jika diblokir autoplay, langsung mulai di sentuhan/klik pertama dari not ke-0
     bgmStep = 0;
     ensureAudio(true);
     ["pointerdown", "keydown", "touchstart"].forEach((evtName) => {
       window.addEventListener(evtName, () => {
-        if (bgmEnabled && (!audioCtx || audioCtx.state !== "running" || !bgmTimer)) {
+        if (bgmEnabled) {
           ensureAudio(true);
+          if (audioCtx && audioCtx.state === "running") {
+            playBgmNote();
+          }
         }
       }, { once: true, passive: true });
     });
 
-    render(0, false);
+    render(0, true);
   </script>
 </body>
 </html>
