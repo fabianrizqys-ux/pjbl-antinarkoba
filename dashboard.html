@@ -1046,6 +1046,27 @@
         }
         setInterval(updateRealTimeClock, 1000);
         updateRealTimeClock();
+        function updateRealTimeDate() {
+            const now = new Date();
+            const dateEl = document.getElementById('audioDate');
+            if (dateEl) {
+                dateEl.innerText = now.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    timeZone: 'Asia/Jakarta'
+                });
+            }
+        }
+
+        function updateClockAndDate() {
+            updateRealTimeClock();
+            updateRealTimeDate();
+        }
+
+        setInterval(updateClockAndDate, 1000);
+        updateClockAndDate();
 
         function openInteractiveModal(category, title, desc) {
             document.getElementById('modalCategory').innerText = category;
