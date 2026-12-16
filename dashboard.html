@@ -1,1 +1,195 @@
+</div>
+</div>
 
+<div class="bottom-cards-grid">
+<div class="sub-card" onclick="openInteractiveModal('Modul Belajar', 'Panduan Lengkap Bahaya Zat Terlarang', 'Modul ini berisi pengenalan jenis-jenis narkotika (Golongan I, II, dan III), ciri-ciri fisik pengguna, serta bagaimana zat adiktif mempengaruhi sistem kerja saraf pusat manusia secara bertahap.')">
+<span>📖</span>
+<b>Modul Belajar</b>
+<span style="font-size: 0.8rem;">Panduan lengkap bahaya zat terlarang</span>
+</div>
+<div class="sub-card" onclick="openInteractiveModal('Tips Pencegahan', 'Cara Menjaga Diri & Lingkungan', '1. Perkuat iman dan moral.\n2. Pilih pertemanan yang sehat dan positif.\n3. Salurkan hobi ke kegiatan olahraga atau seni.\n4. Berani katakan TIDAK pada tawaran mencurigakan.')">
+<span>💡</span>
+<b>Tips Pencegahan</b>
+<span style="font-size: 0.8rem;">Cara menjaga diri dan lingkungan</span>
+</div>
+<div class="sub-card" onclick="openInteractiveModal('Dampak & Sanksi', 'Konsekuensi Hukum & Sosial', '• Dampak Sosial: Keretakan keluarga, pengucilan, dan hilangnya masa depan.\n• Sanksi Hukum: Dijerat UU Narkotika No. 35 Tahun 2009 dengan ancaman hukuman penjara bertahun-tahun hingga hukuman mati bagi pengedar.')">
+<span>⚖️</span>
+<b>Dampak & Sanksi</b>
+<span style="font-size: 0.8rem;">Konsekuensi hukum dan sosial</span>
+</div>
+</div>
+</section>
+
+<section id="pencarian" class="section-content">
+<div class="explore-search-bar">
+<input type="text" id="searchInput" placeholder="Cari topik edukasi, pasal, atau pencegahan..." oninput="filterExploreGrid()">
+</div>
+
+<div class="explore-grid" id="exploreGrid"></div>
+</section>
+
+<section id="quiz" class="section-content">
+<div class="quiz-container">
+<h2>Kuis Edukasi Anti Narkoba</h2>
+<div id="quiz-box">
+<div class="question-box" id="question-text">Pertanyaan akan dimuat di sini...</div>
+<div id="quizPopup" class="quiz-popup"></div>
+<div class="options-list" id="options-container"></div>
+</div>
+<div id="score-box" class="quiz-score" style="display: none;"></div>
+<button id="restart-btn" class="mini-btn" style="margin-top: 15px; display: none; width: 100%; background: linear-gradient(135deg, #e0b080 0%, #9c714d 100%); color: #2b1d11; font-weight: bold;" onclick="restartQuiz()">Ulangi Kuis</button>
+</div>
+</section>
+
+<section id="profil" class="section-content">
+<div class="profile-details-card">
+<div class="avatar-circle avatar-large" id="profileDetailAvatar">S</div>
+<input type="file" id="avatarInput" accept="image/*" hidden>
+<button type="button" class="change-avatar-btn" id="changeAvatarBtn">Ganti Foto Profil</button>
+<h2 id="profileDetailName" style="color: var(--accent-gold);">Nama Pengguna</h2>
+<p id="profileDetailRole" style="color: var(--text-muted); font-size: 0.9rem;">Siswa / Pengguna Terdaftar</p>
+
+<div class="info-group" style="margin-top: 10px;">
+<span class="info-label">Email</span>
+<span class="info-value" id="profileDetailEmail">user@example.com</span>
+</div>
+<div class="info-group">
+<span class="info-label">Skor Kuis Tertinggi</span>
+<span class="info-value" id="profileDetailScore">0</span>
+</div>
+<div class="info-group">
+<span class="info-label">Status Keanggotaan</span>
+<span class="info-value" style="color: #4CAF50;">Aktif</span>
+</div>
+
+<button class="mini-btn" style="width: 100%; margin-top: 15px; background: linear-gradient(135deg, #c72e35 0%, #8a171d 100%); font-weight: bold;" onclick="logoutUser()">Keluar / Log Out</button>
+</div>
+</section>
+
+</div>
+
+<div class="reel-modal" id="reelModal">
+<div class="reel-modal-content">
+<button class="close-modal-btn" onclick="closeReelModal()">✕</button>
+<div id="modalCategory" style="font-size: 0.85rem; color: var(--accent-gold); font-weight: bold; margin-bottom: 8px;"></div>
+<h2 id="modalTitle" style="color: white; font-size: 1.3rem; margin-bottom: 12px;"></h2>
+<p id="modalDesc" style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; white-space: pre-line;"></p>
+</div>
+</div>
+
+<nav class="bottom-nav">
+<button class="nav-item active" onclick="switchTab('beranda', this)">
+<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+Beranda
+</button>
+<button class="nav-item" onclick="switchTab('pencarian', this)">
+<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+Pencarian
+</button>
+<button class="nav-item" onclick="switchTab('quiz', this)">
+<svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-6 15c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5V7c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v3.5z"/></svg>
+Game Kuis
+</button>
+<button class="nav-item" onclick="switchTab('profil', this)">
+<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+Profil
+</button>
+</nav>
+
+<script>
+const API_BASE = '';
+
+const WALTER_PAGE_FILE = "PAK_WALTER_BANG_JESSI_Cegah_Narkoba_dashboard.html";
+
+const REDIRECT_MIN_SCORE = 50; // user diarahkan jika poin >= 50
+let hasAutoRedirectedToWalter = false;
+let walterToastTimer = null;
+
+function getCurrentUserPoints() {
+const storedScore = Number(localStorage.getItem("userScore")) || 0;
+const activeScore = typeof score === "number" ? score : 0;
+return Math.max(activeScore, storedScore);
+}
+
+function isWalterUnlocked() {
+return getCurrentUserPoints() >= REDIRECT_MIN_SCORE;
+}
+
+function showWalterToast(msg = "selesaikan kuis dulu") {
+const toast = document.getElementById("walterToast");
+if (!toast) return;
+toast.textContent = msg;
+toast.style.display = "block";
+clearTimeout(walterToastTimer);
+walterToastTimer = setTimeout(() => {
+toast.style.display = "none";
+}, 2200);
+}
+
+function syncWalterTopButton(shouldAutoRedirect = false) {
+const btn = document.getElementById("walterNavCircleBtn");
+const lockedSvg = document.getElementById("walterBadgeLocked");
+const unlockedSvg = document.getElementById("walterBadgeUnlocked");
+if (!btn || !lockedSvg || !unlockedSvg) return;
+
+if (isWalterUnlocked()) {
+lockedSvg.style.display = "none";
+unlockedSvg.style.display = "block";
+btn.style.background = "#9ca3af";
+btn.style.borderColor = "#f3d068";
+btn.style.boxShadow = "0 0 14px rgba(243, 208, 104, 0.7)";
+btn.title = "Buka Pak Walter";
+
+if (shouldAutoRedirect && !hasAutoRedirectedToWalter) {
+hasAutoRedirectedToWalter = true;
+setTimeout(() => {
+window.location.href = WALTER_PAGE_FILE;
+}, 900);
+}
+} else {
+lockedSvg.style.display = "block";
+unlockedSvg.style.display = "none";
+btn.style.background = "#09090b";
+btn.style.borderColor = "#3f3f46";
+btn.style.boxShadow = "none";
+btn.title = "selesaikan kuis dulu";
+}
+}
+
+
+function updateRealTimeClock() {
+const now = new Date();
+const hours = String(now.getHours()).padStart(2, '0');
+const minutes = String(now.getMinutes()).padStart(2, '0');
+const seconds = String(now.getSeconds()).padStart(2, '0');
+const timerEl = document.getElementById('timer');
+if (timerEl) {
+timerEl.innerText = `${hours}:${minutes}:${seconds}`;
+}
+}
+setInterval(updateRealTimeClock, 1000);
+updateRealTimeClock();
+        function updateRealTimeDate() {
+            const now = new Date();
+            const dateEl = document.getElementById('audioDate');
+            if (dateEl) {
+                dateEl.innerText = now.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    timeZone: 'Asia/Jakarta'
+                });
+            }
+        }
+
+        function updateClockAndDate() {
+            updateRealTimeClock();
+            updateRealTimeDate();
+        }
+
+        setInterval(updateClockAndDate, 1000);
+        updateClockAndDate();
+
+function openInteractiveModal(category, title, desc) {
+document.getElementById('modalCategory').innerText = category;
