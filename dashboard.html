@@ -752,11 +752,51 @@
             <span>🛡️</span>
             <h1>Dashboard Edukasi</h1>
         </div>
-        <div class="user-welcome-badge">
-            <span>👤</span>
-            <span id="headerUserName">Siswa Edukasi</span>
+
+        <div class="header-right-actions" style="display: flex; align-items: center; gap: 8px;">
+            <button
+                type="button"
+                id="walterNavCircleBtn"
+                aria-label="Pak Walter"
+                title="selesaikan kuis dulu"
+                style="width: 28px; height: 28px; border-radius: 50%; padding: 0; overflow: hidden; cursor: pointer; background: #09090b; border: 1.5px solid #3f3f46; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, border-color 0.25s ease;"
+            >
+                <!-- Siluet hitam pria bertopi (belum lulus kuis) -->
+                <svg id="walterBadgeLocked" viewBox="0 0 100 100" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="#09090b"/>
+                    <ellipse cx="50" cy="36" rx="34" ry="7" fill="#000000"/>
+                    <path d="M28 36 C29 20, 71 20, 72 36 Z" fill="#000000"/>
+                    <circle cx="50" cy="52" r="14" fill="#000000"/>
+                    <path d="M22 92 C24 72, 36 66, 50 66 C64 66, 76 72, 78 92 Z" fill="#000000"/>
+                </svg>
+
+                <!-- Berwarna: pria berjenggot cokelat, topi hitam, kacamata hitam, latar abu-abu -->
+                <svg id="walterBadgeUnlocked" viewBox="0 0 100 100" width="28" height="28" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                    <rect width="100" height="100" fill="#9ca3af"/>
+                    <path d="M20 96 C22 75, 35 68, 50 68 C65 68, 78 75, 80 96 Z" fill="#374151"/>
+                    <polygon points="44,69 56,69 50,86" fill="#f3f4f6"/>
+                    <circle cx="50" cy="51" r="15" fill="#f1c29b"/>
+                    <path d="M36 51 C36 64, 42 69, 50 69 C58 69, 64 64, 64 51 L60 51 C59 59, 55 62, 50 62 C45 62, 41 59, 40 51 Z" fill="#6b3e26"/>
+                    <rect x="42" y="54" width="16" height="4" rx="2" fill="#5c331d"/>
+                    <rect x="37" y="45" width="11" height="6.5" rx="1.5" fill="#111827" stroke="#e5e7eb" stroke-width="1"/>
+                    <rect x="52" y="45" width="11" height="6.5" rx="1.5" fill="#111827" stroke="#e5e7eb" stroke-width="1"/>
+                    <line x1="48" y1="48" x2="52" y2="48" stroke="#111827" stroke-width="2"/>
+                    <ellipse cx="50" cy="35" rx="34" ry="6.5" fill="#111827"/>
+                    <path d="M28 35 C29 19, 71 19, 72 35 Z" fill="#18181b"/>
+                </svg>
+            </button>
+
+            <div class="user-welcome-badge">
+                <span>👤</span>
+                <span id="headerUserName">Siswa Edukasi</span>
+            </div>
         </div>
     </header>
+
+    <div id="walterToast" style="position: fixed; top: 82px; right: 24px; z-index: 9999; background: #18181b; color: #f3d068; border: 1px solid #f3d068; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+        selesaikan kuis dulu
+    </div>
+
 
     <div class="main-container">
 
@@ -935,6 +975,63 @@
 
     <script>
         const API_BASE = '';
+
+        const WALTER_PAGE_FILE = encodeURI("PAK WALTER & BANG JESSI - Cegah Narkoba.html");
+        const REDIRECT_MIN_SCORE = 50; // user diarahkan jika poin >= 50
+        let hasAutoRedirectedToWalter = false;
+        let walterToastTimer = null;
+
+        function getCurrentUserPoints() {
+            const storedScore = Number(localStorage.getItem("userScore")) || 0;
+            const activeScore = typeof score === "number" ? score : 0;
+            return Math.max(activeScore, storedScore);
+        }
+
+        function isWalterUnlocked() {
+            return getCurrentUserPoints() >= REDIRECT_MIN_SCORE;
+        }
+
+        function showWalterToast(msg = "selesaikan kuis dulu") {
+            const toast = document.getElementById("walterToast");
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.style.display = "block";
+            clearTimeout(walterToastTimer);
+            walterToastTimer = setTimeout(() => {
+                toast.style.display = "none";
+            }, 2200);
+        }
+
+        function syncWalterTopButton(shouldAutoRedirect = false) {
+            const btn = document.getElementById("walterNavCircleBtn");
+            const lockedSvg = document.getElementById("walterBadgeLocked");
+            const unlockedSvg = document.getElementById("walterBadgeUnlocked");
+            if (!btn || !lockedSvg || !unlockedSvg) return;
+
+            if (isWalterUnlocked()) {
+                lockedSvg.style.display = "none";
+                unlockedSvg.style.display = "block";
+                btn.style.background = "#9ca3af";
+                btn.style.borderColor = "#f3d068";
+                btn.style.boxShadow = "0 0 14px rgba(243, 208, 104, 0.7)";
+                btn.title = "Buka Pak Walter";
+
+                if (shouldAutoRedirect && !hasAutoRedirectedToWalter) {
+                    hasAutoRedirectedToWalter = true;
+                    setTimeout(() => {
+                        window.location.href = WALTER_PAGE_FILE;
+                    }, 900);
+                }
+            } else {
+                lockedSvg.style.display = "block";
+                unlockedSvg.style.display = "none";
+                btn.style.background = "#09090b";
+                btn.style.borderColor = "#3f3f46";
+                btn.style.boxShadow = "none";
+                btn.title = "selesaikan kuis dulu";
+            }
+        }
+
 
         function updateRealTimeClock() {
             const now = new Date();
@@ -1117,6 +1214,7 @@
             if (statScoreTop) statScoreTop.innerText = `${cleanScore} Pts`;
             if (userScoreDisplay) userScoreDisplay.innerText = cleanScore;
             if (profileDetailScore) profileDetailScore.innerText = cleanScore;
+            syncWalterTopButton(false);
         }
 
         async function loadUserProfileAndScore(email, username) {
@@ -1245,6 +1343,7 @@
                 scoreBox.innerText = `Kuis Selesai! Skor Anda: ${score} dari ${MAX_QUIZ_SCORE} poin.`;
                 restartBtn.style.display = 'block';
                 saveScoreToDatabase(score);
+                syncWalterTopButton(true);
             }
         }
 
@@ -1507,6 +1606,19 @@
 
             loadExploreGrid();
             loadQuiz();
+
+            const walterBtn = document.getElementById("walterNavCircleBtn");
+            if (walterBtn) {
+                walterBtn.addEventListener("click", () => {
+                    if (!isWalterUnlocked()) {
+                        showWalterToast("selesaikan kuis dulu");
+                        return;
+                    }
+                    window.location.href = WALTER_PAGE_FILE;
+                });
+            }
+            syncWalterTopButton(false);
+
         });
     </script>
 </body>
