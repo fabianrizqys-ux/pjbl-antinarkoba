@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8" />
@@ -481,16 +481,30 @@
 
     const DESERT_NOTES = [293.66, 349.23, 440.0, 466.16, 440.0, 349.23, 293.66, 261.63];
 
-    function ensureAudio() {
+    function ensureAudio(resetStart = false) {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
       }
       if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
+        audioCtx.resume().then(() => {
+          if (bgmEnabled) {
+            if (resetStart) {
+              stopBgm();
+              bgmStep = 0;
+            }
+            startBgm();
+          }
+        }).catch(() => {});
       }
-      if (bgmEnabled && !bgmTimer) {
-        startBgm();
+      if (bgmEnabled) {
+        if (resetStart) {
+          stopBgm();
+          bgmStep = 0;
+        }
+        if (!bgmTimer) {
+          startBgm();
+        }
       }
     }
 
@@ -589,24 +603,24 @@
       osc.frequency.setValueAtTime(freq, now);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(720, now);
+      filter.frequency.setValueAtTime(820, now);
 
-      gain.gain.setValueAtTime(0.0008, now);
-      gain.gain.linearRampToValueAtTime(0.03, now + 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.68);
+      gain.gain.setValueAtTime(0.002, now);
+      gain.gain.linearRampToValueAtTime(0.04, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.62);
 
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
 
       osc.start(now);
-      osc.stop(now + 0.72);
+      osc.stop(now + 0.65);
     }
 
     function startBgm() {
       if (bgmTimer) return;
       playBgmNote();
-      bgmTimer = setInterval(playBgmNote, 740);
+      bgmTimer = setInterval(playBgmNote, 680);
     }
 
     function stopBgm() {
@@ -707,8 +721,7 @@
       bgmBtn.textContent = "Lagu BG: " + (bgmEnabled ? "ON" : "OFF");
       bgmBtn.classList.toggle("off", !bgmEnabled);
       if (bgmEnabled) {
-        ensureAudio();
-        startBgm();
+        ensureAudio(true);
       } else {
         stopBgm();
       }
@@ -748,7 +761,29 @@
 
     dashboardBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      window.location.href = "dashboard.html";
+      ensureAudio();
+
+      const targetUrl = new URL("/dashboard.html", window.location.origin).href;
+      const fallbackHashUrl = new URL("/#dashboard", window.location.origin).href;
+
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: "NAVIGATE_DASHBOARD", url: "/dashboard.html", hash: "#dashboard" }, "*");
+        } catch (_) {}
+      }
+
+      // Cek apakah /dashboard.html tersedia; jika 404 (karena dashboard SPA pakai #dashboard di root), arahkan ke /#dashboard
+      fetch("/dashboard.html", { method: "HEAD", cache: "no-store" })
+        .then((res) => {
+          if (res.ok) {
+            window.location.assign(targetUrl);
+          } else {
+            window.location.assign(fallbackHashUrl);
+          }
+        })
+        .catch(() => {
+          window.location.assign(fallbackHashUrl);
+        });
     });
 
     function render(index, withAudio = true) {
@@ -850,6 +885,20 @@
       document.getElementById("detailBox").classList.remove("show");
     });
 
-    render(0, false);
+    bgmStep = 0;
+    ensureAudio(true);
+    ["pointerdown", "keydown", "touchstart"].forEach((evtName) => {
+      window.addEventListener(evtName, () => {
+        if (bgmEnabled) {
+          ensureAudio(true);
+          if (audioCtx && audioCtx.state === "running") {
+            playBgmNote();
+          }
+        }
+      }, { once: true, passive: true });
+    });
+
+    render(0, true);
   </script>
 </body>
+</html>
