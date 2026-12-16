@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pak Walter &amp; Bang Jessi - Cegah Narkoba</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-panel: #141418;
+      --bg-card: #1c1c22;
+      --accent-amber: #f59e0b;
+      --accent-gold: #f3d068;
+      --accent-emerald: #10b981;
+      --accent-rose: #ef4444;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(245, 158, 11, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(16, 185, 129, 0.12), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #18181b 0%, #111115 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #9ca3af;
+      border: 2px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #111827;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--accent-gold);
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: rgba(243, 208, 104, 0.12);
+      border: 1px solid rgba(243, 208, 104, 0.45);
+      color: var(--accent-gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .btn-dashboard {
+      background: linear-gradient(135deg, #f3d068 0%, #d97706 100%);
+      color: #18181b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-dashboard:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.42);
+    }
+
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+      flex: 1;
+    }
+
+    .hero-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card h2 {
+      color: var(--accent-gold);
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      color: var(--accent-amber);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .bottom-return-bar {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">W</div>
+      <div>
+        <h1>PAK WALTER &amp; BANG JESSI</h1>
+        <p>Ruang Edukasi &amp; Peringatan Bahaya Narkoba</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="score-pill" id="walterScoreBadge">Poin: 0</div>
+      <button type="button" class="btn-dashboard" onclick="backToDashboard()">
+        <span>←</span>
+        <span>Kembali ke Dashboard</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-card">
+      <h2>Pesan Anti Narkoba dari Pak Walter &amp; Bang Jessi</h2>
+      <p>
+        Selamat, kamu telah mencapai ambang poin edukasi untuk membuka halaman khusus ini.
+        Ingat: zat adiktif dan narkoba merusak otak, kesehatan fisik, masa depan, serta menjerat hukum.
+        Tetap jaga prinsip dan pilih lingkungan yang sehat.
+      </p>
+    </section>
+
+    <section class="grid-cards">
+      <div class="info-card">
+        <h3>1. Dampak Jangka Panjang</h3>
+        <p>
+          Penggunaan zat terlarang mengganggu sistem saraf pusat, memicu ketergantungan kuat,
+          dan menurunkan fungsi organ vital secara bertahap.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>2. Tekanan Lingkungan</h3>
+        <p>
+          Kenali ajakan atau dalih yang merugikan. Menolak sejak awal jauh lebih mudah daripada
+          memperbaiki dampak kecanduan di kemudian hari.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>3. Langkah Aman</h3>
+        <p>
+          Salurkan energi ke kegiatan positif, jalin komunikasi terbuka dengan orang tua atau konselor,
+          dan cari bantuan resmi jika melihat penyalahgunaan di sekitar.
+        </p>
+      </div>
+    </section>
+
+    <div class="bottom-return-bar">
+      <button type="button" class="btn-dashboard" onclick="backToDashboard()">
+        <span>←</span>
+        <span>Kembali ke Dashboard</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    function backToDashboard() {
+      const candidates = ["dashboard-v5.html", "dashboard-v4.html", "dashboard.html"];
+      window.location.href = candidates[0];
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const score = Number(localStorage.getItem("userScore")) || 0;
+      const badge = document.getElementById("walterScoreBadge");
+      if (badge) {
+        badge.textContent = `Poin: ${score}`;
+      }
+    });
+  </script>
+</body>
+</html>
