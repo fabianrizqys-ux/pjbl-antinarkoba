@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8" />
@@ -481,30 +481,16 @@
 
     const DESERT_NOTES = [293.66, 349.23, 440.0, 466.16, 440.0, 349.23, 293.66, 261.63];
 
-    function ensureAudio(resetStart = false) {
+    function ensureAudio() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
       }
       if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().then(() => {
-          if (bgmEnabled) {
-            if (resetStart) {
-              stopBgm();
-              bgmStep = 0;
-            }
-            startBgm();
-          }
-        }).catch(() => {});
+        audioCtx.resume().catch(() => {});
       }
-      if (bgmEnabled) {
-        if (resetStart) {
-          stopBgm();
-          bgmStep = 0;
-        }
-        if (!bgmTimer) {
-          startBgm();
-        }
+      if (bgmEnabled && !bgmTimer) {
+        startBgm();
       }
     }
 
@@ -603,24 +589,24 @@
       osc.frequency.setValueAtTime(freq, now);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(820, now);
+      filter.frequency.setValueAtTime(720, now);
 
-      gain.gain.setValueAtTime(0.002, now);
-      gain.gain.linearRampToValueAtTime(0.04, now + 0.035);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.62);
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.linearRampToValueAtTime(0.03, now + 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.68);
 
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
 
       osc.start(now);
-      osc.stop(now + 0.65);
+      osc.stop(now + 0.72);
     }
 
     function startBgm() {
       if (bgmTimer) return;
       playBgmNote();
-      bgmTimer = setInterval(playBgmNote, 680);
+      bgmTimer = setInterval(playBgmNote, 740);
     }
 
     function stopBgm() {
@@ -721,7 +707,8 @@
       bgmBtn.textContent = "Lagu BG: " + (bgmEnabled ? "ON" : "OFF");
       bgmBtn.classList.toggle("off", !bgmEnabled);
       if (bgmEnabled) {
-        ensureAudio(true);
+        ensureAudio();
+        startBgm();
       } else {
         stopBgm();
       }
@@ -885,6 +872,7 @@
       document.getElementById("detailBox").classList.remove("show");
     });
 
+    render(0, false);
     bgmStep = 0;
     ensureAudio(true);
     ["pointerdown", "keydown", "touchstart"].forEach((evtName) => {
@@ -898,7 +886,6 @@
       }, { once: true, passive: true });
     });
 
-    render(0, true);
   </script>
 </body>
 </html>
