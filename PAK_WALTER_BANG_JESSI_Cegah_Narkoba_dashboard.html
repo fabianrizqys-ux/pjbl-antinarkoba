@@ -873,6 +873,20 @@
     });
 
     render(0, false);
+    bgmStep = 0;
+    ensureAudio(true);
+    ["pointerdown", "keydown", "touchstart"].forEach((evtName) => {
+      window.addEventListener(evtName, () => {
+        if (bgmEnabled) {
+          ensureAudio(true);
+          if (audioCtx && audioCtx.state === "running") {
+            playBgmNote();
+          }
+        }
+      }, { once: true, passive: true });
+    });
+
+    render(0, true);
  
   </script>
 </body>
