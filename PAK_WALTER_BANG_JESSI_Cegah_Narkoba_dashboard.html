@@ -748,14 +748,7 @@
 
     dashboardBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      ensureAudio();
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "NAVIGATE_DASHBOARD", target: "dashboard" }, "*");
-      }
-      if (window.location.hash !== "#dashboard") {
-        window.location.hash = "#dashboard";
-      }
-      render(0, false);
+      window.location.href = "dashboard.html";
     });
 
     function render(index, withAudio = true) {
@@ -860,4 +853,3 @@
     render(0, false);
   </script>
 </body>
-</html>
